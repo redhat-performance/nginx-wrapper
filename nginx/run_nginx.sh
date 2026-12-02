@@ -361,7 +361,7 @@ if [[ ! -f /etc/nginx/nginx.conf_orig ]]; then
 	retries=0
 	while true;
 	do
-		systemctl status nginx | grep -q running
+		systemctl is-active --quiet nginx
 		if [[ $? -eq 0 ]]; then
 			break
 		fi
